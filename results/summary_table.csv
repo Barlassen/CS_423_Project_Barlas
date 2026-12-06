@@ -1,0 +1,9 @@
+method,method_label,set,n_frames,n_runs,runs,mean_ji,mean_ji_std,frac_ji_ge_0.9,frac_ji_ge_0.9_std,mean_corner_err,mean_corner_err_std,failures,failures_std
+m1,M1 contour,smartdoc:test,5055,1,m1,0.781974,,0.750148,,0.249772,,0,
+m2,M2 Hough,smartdoc:test,5055,1,m2,0.767234,,0.672601,,0.104932,,496,
+m3,M3 segmentation,smartdoc:test,5055,3,m3_s0 m3_s1 m3_s2,0.984376,0.000882009,0.978635,0.00526747,0.00507403,0.000305672,0,0
+m4,M4 corner heatmaps,smartdoc:test,5055,3,m4_s0 m4_s1 m4_s2,0.952324,0.00365083,0.945005,0.00169021,0.0171883,0.00223146,0,0
+m1,M1 contour,midv500:test,3000,1,m1,0.241795,,0.000666667,,0.452534,,834,
+m2,M2 Hough,midv500:test,3000,1,m2,0.689904,,0.535667,,0.143496,,210,
+m3,M3 segmentation,midv500:test,3000,3,m3_s0 m3_s1 m3_s2,0.414047,0.0915399,0.0965556,0.0197128,0.245369,0.0302839,161,210.758
+m4,M4 corner heatmaps,midv500:test,3000,3,m4_s0 m4_s1 m4_s2,0.275452,0.0586674,0.0314444,0.0316409,0.308118,0.0261169,0,0

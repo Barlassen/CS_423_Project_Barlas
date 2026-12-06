@@ -1,0 +1,61 @@
+method,method_label,set,group_key,group,n_frames,n_runs,runs,mean_ji,mean_ji_std,frac_ji_ge_0.9,frac_ji_ge_0.9_std,mean_corner_err,mean_corner_err_std,failures,failures_std
+m1,M1 contour,smartdoc:test,background,background01,1257,1,m1,0.860513,,0.872713,,0.157317,,0,
+m2,M2 Hough,smartdoc:test,background,background01,1257,1,m2,0.91011,,0.876691,,0.0650579,,16,
+m3,M3 segmentation,smartdoc:test,background,background01,1257,3,m3_s0 m3_s1 m3_s2,0.990956,0.000277458,1,0,0.00316417,4.44016e-05,0,0
+m4,M4 corner heatmaps,smartdoc:test,background,background01,1257,3,m4_s0 m4_s1 m4_s2,0.985362,0.0020255,1,0,0.00479267,0.000600712,0,0
+m1,M1 contour,smartdoc:test,background,background02,1219,1,m1,0.733259,,0.745693,,0.365002,,0,
+m2,M2 Hough,smartdoc:test,background,background02,1219,1,m2,0.879862,,0.865463,,0.0139347,,104,
+m3,M3 segmentation,smartdoc:test,background,background02,1219,3,m3_s0 m3_s1 m3_s2,0.986427,0.000259001,1,0,0.00437335,4.46726e-05,0,0
+m4,M4 corner heatmaps,smartdoc:test,background,background02,1219,3,m4_s0 m4_s1 m4_s2,0.979369,0.0022465,1,0,0.00666924,0.000761679,0,0
+m1,M1 contour,smartdoc:test,background,background03,1216,1,m1,0.920989,,0.939967,,0.0943755,,0,
+m2,M2 Hough,smartdoc:test,background,background03,1216,1,m2,0.938067,,0.919408,,0.0254616,,22,
+m3,M3 segmentation,smartdoc:test,background,background03,1216,3,m3_s0 m3_s1 m3_s2,0.992591,8.23396e-05,1,0,0.00235287,3.17085e-05,0,0
+m4,M4 corner heatmaps,smartdoc:test,background,background03,1216,3,m4_s0 m4_s1 m4_s2,0.986038,0.00199831,1,0,0.00446109,0.000666793,0,0
+m1,M1 contour,smartdoc:test,background,background04,838,1,m1,0.899482,,0.767303,,0.0503929,,0,
+m2,M2 Hough,smartdoc:test,background,background04,838,1,m2,0.546986,,0.149165,,0.119921,,205,
+m3,M3 segmentation,smartdoc:test,background,background04,838,3,m3_s0 m3_s1 m3_s2,0.987884,0.00021247,1,0,0.00382327,8.58028e-05,0,0
+m4,M4 corner heatmaps,smartdoc:test,background,background04,838,3,m4_s0 m4_s1 m4_s2,0.816596,0.0337085,0.688942,0.028197,0.0694147,0.0166628,0,0
+m1,M1 contour,smartdoc:test,background,background05,525,1,m1,0.197492,,0,,0.881762,,0,
+m2,M2 Hough,smartdoc:test,background,background05,525,1,m2,0.119514,,0,,0.733506,,149,
+m3,M3 segmentation,smartdoc:test,background,background05,525,3,m3_s0 m3_s1 m3_s2,0.939233,0.00808907,0.794286,0.0507182,0.0195729,0.00282966,0,0
+m4,M4 corner heatmaps,smartdoc:test,background,background05,525,3,m4_s0 m4_s1 m4_s2,0.948981,0.0046063,0.966984,0.0292822,0.0174067,0.00091941,0,0
+m1,M1 contour,midv500:test,condition,CA,300,1,m1,0.0249375,,0,,0.616638,,258,
+m2,M2 Hough,midv500:test,condition,CA,300,1,m2,0.869894,,0.716667,,0.0669899,,0,
+m3,M3 segmentation,midv500:test,condition,CA,300,3,m3_s0 m3_s1 m3_s2,0.187985,0.107224,0,0,0.363064,0.0441762,30,51.9615
+m4,M4 corner heatmaps,midv500:test,condition,CA,300,3,m4_s0 m4_s1 m4_s2,0.235416,0.0494226,0,0,0.309765,0.0208799,0,0
+m1,M1 contour,midv500:test,condition,CS,300,1,m1,0.130688,,0,,0.47525,,145,
+m2,M2 Hough,midv500:test,condition,CS,300,1,m2,0.652675,,0.426667,,0.191335,,5,
+m3,M3 segmentation,midv500:test,condition,CS,300,3,m3_s0 m3_s1 m3_s2,0.190971,0.0930236,0,0,0.35033,0.0451964,24.3333,41.2836
+m4,M4 corner heatmaps,midv500:test,condition,CS,300,3,m4_s0 m4_s1 m4_s2,0.142655,0.0191421,0,0,0.370496,0.0201733,0,0
+m1,M1 contour,midv500:test,condition,HA,300,1,m1,0.378193,,0,,0.419617,,0,
+m2,M2 Hough,midv500:test,condition,HA,300,1,m2,0.858077,,0.743333,,0.0321706,,20,
+m3,M3 segmentation,midv500:test,condition,HA,300,3,m3_s0 m3_s1 m3_s2,0.641143,0.109683,0.0844444,0.058246,0.134622,0.0460434,0,0
+m4,M4 corner heatmaps,midv500:test,condition,HA,300,3,m4_s0 m4_s1 m4_s2,0.577941,0.0672172,0.0433333,0.0338296,0.141173,0.0220622,0,0
+m1,M1 contour,midv500:test,condition,HS,300,1,m1,0.352505,,0,,0.376855,,34,
+m2,M2 Hough,midv500:test,condition,HS,300,1,m2,0.517997,,0.283333,,0.174417,,53,
+m3,M3 segmentation,midv500:test,condition,HS,300,3,m3_s0 m3_s1 m3_s2,0.365876,0.159208,0.0266667,0.0233333,0.275191,0.0744472,5.66667,9.81495
+m4,M4 corner heatmaps,midv500:test,condition,HS,300,3,m4_s0 m4_s1 m4_s2,0.144703,0.0359626,0,0,0.36518,0.0287668,0,0
+m1,M1 contour,midv500:test,condition,KA,300,1,m1,0.364467,,0,,0.378892,,25,
+m2,M2 Hough,midv500:test,condition,KA,300,1,m2,0.93094,,0.813333,,0.0186326,,5,
+m3,M3 segmentation,midv500:test,condition,KA,300,3,m3_s0 m3_s1 m3_s2,0.372081,0.109564,0.00111111,0.0019245,0.258879,0.0480474,1.33333,2.3094
+m4,M4 corner heatmaps,midv500:test,condition,KA,300,3,m4_s0 m4_s1 m4_s2,0.152588,0.0133803,0,0,0.321256,0.0173623,0,0
+m1,M1 contour,midv500:test,condition,KS,300,1,m1,0.336803,,0,,0.384958,,25,
+m2,M2 Hough,midv500:test,condition,KS,300,1,m2,0.725196,,0.516667,,0.10442,,20,
+m3,M3 segmentation,midv500:test,condition,KS,300,3,m3_s0 m3_s1 m3_s2,0.352208,0.154831,0.00222222,0.0019245,0.262322,0.060751,17.3333,27.4651
+m4,M4 corner heatmaps,midv500:test,condition,KS,300,3,m4_s0 m4_s1 m4_s2,0.096497,0.0127145,0,0,0.370081,0.00599207,0,0
+m1,M1 contour,midv500:test,condition,PA,300,1,m1,0.314406,,0.00666667,,0.427333,,40,
+m2,M2 Hough,midv500:test,condition,PA,300,1,m2,0.386267,,0.21,,0.281297,,67,
+m3,M3 segmentation,midv500:test,condition,PA,300,3,m3_s0 m3_s1 m3_s2,0.272629,0.094004,0.00555556,0.00509175,0.312498,0.0540031,8,12.1244
+m4,M4 corner heatmaps,midv500:test,condition,PA,300,3,m4_s0 m4_s1 m4_s2,0.101214,0.0380916,0,0,0.40501,0.0257755,0,0
+m1,M1 contour,midv500:test,condition,PS,300,1,m1,0.194135,,0,,0.616413,,40,
+m2,M2 Hough,midv500:test,condition,PS,300,1,m2,0.304627,,0.163333,,0.465397,,9,
+m3,M3 segmentation,midv500:test,condition,PS,300,3,m3_s0 m3_s1 m3_s2,0.0990456,0.0665355,0,0,0.462894,0.0309522,74.3333,66.2143
+m4,M4 corner heatmaps,midv500:test,condition,PS,300,3,m4_s0 m4_s1 m4_s2,0.074236,0.0163349,0,0,0.517766,0.0103474,0,0
+m1,M1 contour,midv500:test,condition,TA,300,1,m1,0.157832,,0,,0.541939,,132,
+m2,M2 Hough,midv500:test,condition,TA,300,1,m2,0.848126,,0.78,,0.0674582,,7,
+m3,M3 segmentation,midv500:test,condition,TA,300,3,m3_s0 m3_s1 m3_s2,0.79656,0.0283572,0.38,0.0742369,0.0718873,0.010235,0,0
+m4,M4 corner heatmaps,midv500:test,condition,TA,300,3,m4_s0 m4_s1 m4_s2,0.555387,0.212951,0.0811111,0.0800231,0.165747,0.0874138,0,0
+m1,M1 contour,midv500:test,condition,TS,300,1,m1,0.163985,,0,,0.497091,,135,
+m2,M2 Hough,midv500:test,condition,TS,300,1,m2,0.805238,,0.703333,,0.05888,,24,
+m3,M3 segmentation,midv500:test,condition,TS,300,3,m3_s0 m3_s1 m3_s2,0.861969,0.0173753,0.465556,0.058246,0.044309,0.00550971,0,0
+m4,M4 corner heatmaps,midv500:test,condition,TS,300,3,m4_s0 m4_s1 m4_s2,0.673881,0.162214,0.19,0.203333,0.114709,0.0622245,0,0

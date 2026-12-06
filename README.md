@@ -87,10 +87,8 @@ This writes one folder per run (`m1`, `m2`, `m3_s0` to `m3_s2`, `m4_s0` to
 - `summary_runs.json`: which runs went into the tables
 
 `python scripts/full_eval.py --aggregate-only` rebuilds the tables from existing
-runs. On our laptop, with an M3 and an M4 run going in parallel on the CPU,
-one M3 run over the 8055 test frames took about 25 minutes and one M4 run about
-13 minutes. `results/final/<run>/` keeps a copy
-of each run's `summary.json` and the gzipped `per_frame.csv`.
+runs. `results/final/<run>/` keeps a copy of each run's `summary.json` and the
+gzipped `per_frame.csv`.
 
 The `time_ms` column of the per-frame files is not used for the speed
 comparison: the M3 and M4 runs were evaluated two at a time. CPU time is

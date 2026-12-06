@@ -1,0 +1,140 @@
+\section{Learned Methods}
+\label{sec:m3m4}
+
+Both learned methods use the same encoder, the same input and the same
+training data, and differ only in the output head. \Mthree predicts a page
+mask and fits a quadrilateral to it, in the style of HU-PageScan
+\cite{dasneves2020hupagescan}. \Mfour predicts one heatmap per corner, as in
+keypoint detection \cite{newell2016hourglass}, and reads the corners off the
+heatmaps with a soft-argmax.
+
+\subsection{Input and encoder}
+
+Each frame is resized to $384\times384$ pixels without padding, so the
+aspect ratio is not kept, and normalized with the ImageNet mean and standard
+deviation. The encoder is MobileNetV3-Large \cite{howard2019mobilenetv3}
+with ImageNet weights (\texttt{mobilenetv3\_large\_100} from timm, used
+through segmentation-models-pytorch). Corners are stored relative to the
+image width and height, so mapping a prediction back to the original frame
+is a single multiplication. Values outside $[0,1]$ are allowed for corners
+that lie outside the frame.
+
+\subsection{\Mthree: segmentation}
+
+\Mthree is a U-Net \cite{ronneberger2015unet} with the MobileNetV3 encoder
+and the default decoder of segmentation-models-pytorch, which goes back to
+the full $384\times384$ resolution and outputs one logit per pixel. It is
+trained with the sum of binary cross-entropy and Dice loss against the page
+mask. The mask is rasterized from the ground-truth corners after
+augmentation, with a pixel counted as page if its center lies inside the
+quadrilateral.
+
+At test time the probability map is thresholded at 0.5 and the largest
+connected component is kept; components smaller than 0.2\% of the map are
+ignored, and if none is left the method returns no detection. The convex
+hull of the component's outline is reduced to four vertices with the
+Douglas-Peucker algorithm, increasing the tolerance in steps of 0.5\% of the
+perimeter until exactly four vertices remain. If the polygon jumps from five
+or more vertices to three, which happens under strong perspective, the hull
+point farthest outside the triangle is added back. One mask pixel covers
+about five pixels of a SmartDoc frame, so the vertices are then refined:
+each side is refitted as a least-squares line through the outline points
+within 2 pixels of it, using only the middle 80\% of the side so that
+fingers and objects at the corners do not pull the line, and the corners are
+recomputed as intersections of neighbouring lines. Finally each line is
+moved outwards by half a pixel to the boundary of the region, and the
+corners are scaled back to the input image. Because the mask only covers the
+image, \Mthree cannot place a corner outside the frame.
+
+\subsection{\Mfour: corner heatmaps}
+
+\Mfour uses the same encoder with a light decoder. The encoder features at
+strides 4, 8, 16 and 32 are reduced to 64 channels by $1\times1$
+convolutions and merged top-down by upsampling and addition, as in a feature
+pyramid. Two $3\times3$ convolution, batch norm and ReLU blocks and a
+$1\times1$ convolution give four $96\times96$ maps, one per corner in the
+order TL, TR, BR, BL. A spatial softmax turns each map into a probability
+distribution, and the corner is its expected position over the pixel
+centers (soft-argmax). This gives sub-pixel positions from a stride-4 map
+and makes the whole model differentiable with respect to the corner
+coordinates.
+
+The loss is the L1 distance between predicted and ground-truth normalized
+corners plus $0.01$ times a heatmap term: the squared difference between the
+probability map, scaled so that a Gaussian with $\sigma=2$ map pixels has
+peak one, and such a Gaussian centred on the ground-truth corner. Corners
+outside the frame are left out of the heatmap term, since a softmax map
+cannot represent them; the L1 term still pulls them towards the border. The
+weight $0.01$ and $\sigma=2$ were set once and not tuned. Since the
+soft-argmax is a weighted mean of pixel centers, \Mfour always returns a
+quadrilateral and, like \Mthree, never places a corner outside the image.
+
+\subsection{Training}
+
+Both models are trained on every fifth frame of the SmartDoc training split
+(documents 001 to 003, 3018 frames) and validated on every fifth frame of
+the validation split (document 004, 994 frames). To avoid decoding the
+$1920\times1080$ frames in every epoch, both splits are resized once to
+$384\times384$ and cached as JPEG at quality 95.
+
+Augmentation is applied on the fly. With probability 0.7 the frame is warped
+by a random homography: a rotation of up to $\pm10^\circ$, a scale between
+0.9 and 1.1, a shift of up to 5\% of the image size, and an independent
+jitter of up to 4\% of the image size at each image corner. The ground-truth
+corners are warped with the same homography and keep their document order.
+Then the contrast is scaled by a factor in $[0.7,1.3]$ and the brightness
+shifted by up to $\pm30$ gray levels (probability 0.8), hue and saturation
+are changed (probability 0.5), and a Gaussian blur with $\sigma$ in
+$[0.3,1.5]$ is applied (probability 0.3).
+
+We use AdamW with learning rate $5\cdot10^{-4}$, weight decay $10^{-4}$ and
+batch size 16, with a cosine decay of the learning rate to 1\% of its start
+value over all steps. Training is in plain 32-bit floating point. After every
+epoch we compute $\JIdoc$ on the validation frames and keep the epoch with the
+highest value. The document-frame $\JI$ does not change when prediction and
+ground truth are scaled by the same factors, so it can be computed directly
+on the resized frames.
+
+The number of epochs was set from a short timing run, so that each training
+run fits in about 25 minutes on our laptop: 6 epochs for \Mthree and 12 for
+\Mfour. Each model is trained with seeds 0, 1 and 2. Table~\ref{tab:training}
+lists the selected epoch and validation score of every run. The validation
+$\JIdoc$ is $0.9870\pm0.0004$ for \Mthree and $0.9707\pm0.0066$ for
+\Mfour (mean $\pm$ std over seeds). \Mthree reaches 0.98 on the validation
+split after its first epoch and changes little afterwards. \Mfour fits the
+training frames much more closely than the validation frames (in the last
+epoch a training loss of 0.0018 to 0.0023 against a validation loss of 0.017
+to 0.021), and its seeds differ more.
+
+\begin{table}[t]
+\centering
+\caption{Training runs. Validation $\JIdoc$ and share of frames with
+$\JIdoc\ge0.9$ at the selected epoch (994 validation frames), and wall time
+of the whole run on an Apple M2 GPU (MPS).}
+\label{tab:training}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & Seed & Epoch & Val.\ $\JIdoc$ & $\ge0.9$ (\%) & Time (min) \\
+\midrule
+\Mthree & 0 & 5/6 & 0.9874 & 99.8 & 24.3 \\
+\Mthree & 1 & 6/6 & 0.9867 & 99.5 & 25.3 \\
+\Mthree & 2 & 5/6 & 0.9870 & 99.8 & 26.3 \\
+\midrule
+\Mfour & 0 & 11/12 & 0.9641 & 94.9 & 25.4 \\
+\Mfour & 1 & 11/12 & 0.9772 & 98.8 & 24.6 \\
+\Mfour & 2 & 7/12 & 0.9708 & 97.5 & 24.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Compute budget}
+
+All six runs were trained on the GPU of an Apple M2 laptop with 16\,GB of
+memory, using the MPS backend of PyTorch 2.15. One run took between 24.3 and
+26.3 minutes, and the six runs together took 150.6 minutes (75.9 for
+\Mthree, 74.7 for \Mfour). The training script can also use a CUDA GPU, and
+our repository includes a notebook that runs it on Google Colab; the
+reported runs did not use it. At test time
+both models run on the CPU (Section~\ref{sec:results}). \Mthree has 6.69\,M
+parameters and \Mfour 3.12\,M, and the stored weights take 27.0 and
+12.7\,MB.

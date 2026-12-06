@@ -1,0 +1,24 @@
+% Written by scripts/full_eval.py from the per-frame results; do not edit by hand.
+\begin{table}[t]
+\centering
+\caption{Localization results on the test sets. Learned methods: mean $\pm$ std over seeds. JI on SmartDoc in the document frame, elsewhere in image coordinates. $\CE$ in \% of the page diagonal, over frames with a detection.}
+\label{tab:results}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & $\JI$ & $\JI \geq 0.9$ (\%) & $\CE$ (\%) & No det. \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{SmartDoc test} (5055 frames)} \\
+M1 contour & $0.782$ & $75.0$ & $24.98$ & $0$ \\
+M2 Hough & $0.767$ & $67.3$ & $10.49$ & $496$ \\
+M3 segmentation & $0.984 \pm 0.001$ & $97.9 \pm 0.5$ & $0.51 \pm 0.03$ & $0.0 \pm 0.0$ \\
+M4 corner heatmaps & $0.952 \pm 0.004$ & $94.5 \pm 0.2$ & $1.72 \pm 0.22$ & $0.0 \pm 0.0$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{MIDV-500} (3000 frames)} \\
+M1 contour & $0.242$ & $0.1$ & $45.25$ & $834$ \\
+M2 Hough & $0.690$ & $53.6$ & $14.35$ & $210$ \\
+M3 segmentation & $0.414 \pm 0.092$ & $9.7 \pm 2.0$ & $24.54 \pm 3.03$ & $161.0 \pm 210.8$ \\
+M4 corner heatmaps & $0.275 \pm 0.059$ & $3.1 \pm 3.2$ & $30.81 \pm 2.61$ & $0.0 \pm 0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}

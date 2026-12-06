@@ -1,0 +1,102 @@
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:results} gives the results of all four methods on the
+SmartDoc test split (document 005 on all five backgrounds, every frame) and
+on our MIDV-500 subset, evaluated with the protocol of
+Section~\ref{sec:protocol}. The campus photos have not been collected yet,
+so the campus set is not in the table yet \TBD{campus results}. For \Mthree and \Mfour each
+entry is the mean $\pm$ standard deviation over the three seeds. The
+breakdown by background and capture condition is discussed in
+Section~\ref{sec:errors}.
+
+\input{tables/summary_table}
+
+\subsection{SmartDoc}
+
+Both learned methods are far ahead of the classical ones on SmartDoc.
+\Mthree reaches a mean $\JIdoc$ of $0.984\pm0.001$ (0.9847, 0.9850 and
+0.9834 for the three seeds), with $97.9\pm0.5$\% of the frames at
+$\JIdoc\ge0.9$ and a mean corner error of 0.5\% of the page diagonal. \Mfour
+reaches $0.952\pm0.004$, and its corner error is more than three times that
+of \Mthree (1.7\% against 0.5\%). Both learned methods return a
+quadrilateral for every frame. The classical methods stay below 0.79: \Mone
+reaches 0.782 and \Mtwo 0.767, where \Mtwo also returns nothing for 496
+frames. \Mone has the higher mean $\JI$ of the two but a much larger corner
+error (25.0\% against 10.5\%): when \Mone fails, its corners tend to be far
+from the page, while \Mtwo more often returns nothing.
+
+The gap is largest on background 05, the cluttered desk, where \Mone and
+\Mtwo drop to 0.197 and 0.120 while \Mthree and \Mfour keep 0.939 and 0.949.
+\Mfour is the weaker learned model on every other background and is
+noticeably worse on background 04 (0.817 against 0.988 for \Mthree), with
+the largest spread over seeds of any SmartDoc background ($\pm0.034$). On
+backgrounds 01 to 04 \Mthree scores between 0.986 and 0.993.
+
+\paragraph{Comparison with published results}
+The SmartDoc 2015 entries LRDE and SmartEngines reached at least 0.97 on
+backgrounds 01 to 04 and 0.86 and 0.69 on background 05
+\cite{burie2015smartdoc,wu2022ldrnet}. LDRNet reports 0.985 overall and
+0.986 on background 05 \cite{wu2022ldrnet}, and HU-PageScan 0.992
+\cite{dasneves2020hupagescan}. Our \Mthree is in the same range overall
+(0.984) and above both 2015 entries on background 05 (0.939), but below
+LDRNet on background 05. These numbers are only indicative. Our test split
+is a single held-out document (30 of the 150 videos), the published methods
+used other training data, and our models were trained for only 6 and 12
+epochs.
+
+\subsection{Transfer to MIDV-500}
+
+None of the methods was trained or tuned on MIDV-500, and the ranking
+changes completely there. \Mtwo is now the best method with a mean $\JIimg$
+of 0.690 and 53.6\% of the frames at $\JIimg\ge0.9$. \Mthree falls from 0.984
+to $0.414\pm0.092$ and \Mfour from 0.952 to $0.275\pm0.059$; only
+$9.7\pm2.0$\% and $3.1\pm3.2$\% of their frames reach 0.9. \Mone is lowest
+at 0.242.
+
+The learned models also become much less stable across seeds. On SmartDoc
+the three \Mthree seeds lie within 0.002 of each other, on MIDV-500 they
+range from 0.309 to 0.478, and the number of frames without a detection
+ranges from 28 to 404. For \Mfour the seeds range from 0.217 to 0.334.
+
+The drop is not the same in every condition. On the plain table clips (TS,
+TA) \Mthree still reaches 0.862 and 0.797, close to \Mtwo (0.805 and 0.848).
+In the keyboard, hand and clutter clips it stays between 0.19 and 0.64, while
+\Mtwo reaches 0.52 to 0.93. A likely reason is that our training data
+contain only A4 pages on five desk backgrounds, so a small, glossy identity
+card in front of a keyboard or held in a hand is far from anything the
+models have seen. \Mtwo has no training data and depends only on straight
+edges, which the cards still have. In the clips where the card is partly
+outside the frame (PS, PA), all methods do poorly (0.07 to 0.39). The
+learned methods cannot place a corner outside the image by construction,
+and \Mtwo, which can, still reaches only 0.305 and 0.386.
+
+\subsection{CPU time and model size}
+
+Table~\ref{tab:timing} gives the CPU time per frame on our laptop, measured
+separately from the accuracy runs with nothing else running: every method
+processes the same 500 SmartDoc test frames, evenly spaced over the split,
+after 10 warm-up frames. The time covers the whole \texttt{predict} call,
+including the resizing and post-processing inside it, but not reading the
+image. We report two settings: one thread for both PyTorch and OpenCV,
+which is the fair comparison, and the library defaults (4 PyTorch and 8
+OpenCV threads on this machine).
+
+\input{tables/cpu_timing}
+
+With one thread the classical methods take 4.3\,ms (\Mone) and 14.0\,ms
+(\Mtwo) per frame, \Mfour 64.3\,ms and \Mthree 156.9\,ms (medians; the means
+are 5.1, 16.1, 65.4 and 168.4\,ms). \Mfour is about 2.4 times faster than
+\Mthree and has less than half of its parameters (3.12\,M against 6.69\,M),
+because its decoder stops at a quarter of the input resolution while the
+U-Net decoder of \Mthree goes back to full resolution. More threads help the
+classical methods (1.2 and 7.4\,ms) but barely help the learned ones: \Mthree
+gains 10\,ms and \Mfour is slower with the default setting (78.9\,ms), so at
+this input size the thread overhead outweighs the gain. On one CPU core
+\Mone, \Mtwo and \Mfour process more than 10 frames per second, and \Mthree
+about 6.
+
+On SmartDoc, \Mthree therefore buys about 0.2 in $\JIdoc$ over the classical
+methods for about eleven times the time of \Mtwo, and \Mfour gives most of
+that gain at less than half the cost of \Mthree. On MIDV-500 the extra time
+buys nothing: the cheaper \Mtwo is the most accurate method there.

@@ -1,0 +1,9 @@
+method,method_label,threads,torch_threads,opencv_threads,n_frames,median_ms,mean_ms,std_ms,p90_ms,no_detection,params,weights_mb
+m1,M1 contour,single,1,1,500,4.25671,5.08403,2.69578,7.60764,0,,
+m2,M2 Hough,single,1,1,500,14.0286,16.1008,12.4302,22.463,47,,
+m3,M3 segmentation,single,1,1,500,156.864,168.389,37.3597,196.795,0,6.68582e+06,26.966
+m4,M4 corner heatmaps,single,1,1,500,64.3106,65.4041,6.61164,70.7403,0,3.11916e+06,12.6789
+m1,M1 contour,default,4,8,500,1.21879,1.27084,0.195386,1.53422,0,,
+m2,M2 Hough,default,4,8,500,7.40925,8.36384,3.1657,13.1134,47,,
+m3,M3 segmentation,default,4,8,500,146.913,150.816,13.3846,161.793,0,6.68582e+06,26.966
+m4,M4 corner heatmaps,default,4,8,500,78.885,93.1068,144.218,98.6439,0,3.11916e+06,12.6789

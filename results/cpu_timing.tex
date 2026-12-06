@@ -1,0 +1,16 @@
+% Written by scripts/cpu_timing.py; do not edit by hand.
+\begin{table}[t]
+\centering
+\caption{CPU time per frame (ms) on Apple M2, median over 500 SmartDoc test frames, preprocessing included. Single: one thread for PyTorch and OpenCV.}
+\label{tab:timing}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Single & Default & Params & Size (MB) \\
+\midrule
+M1 contour & 4.3 & 1.2 & -- & -- \\
+M2 Hough & 14.0 & 7.4 & -- & -- \\
+M3 segmentation & 156.9 & 146.9 & 6.69M & 27.0 \\
+M4 corner heatmaps & 64.3 & 78.9 & 3.12M & 12.7 \\
+\bottomrule
+\end{tabular}
+\end{table}

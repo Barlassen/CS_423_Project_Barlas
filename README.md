@@ -27,13 +27,13 @@ Python 3.10 or newer.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev,aug]"
+pip install -e ".[dev]"
 pytest
 ```
 
 If the docloc-core repository is cloned next to this one, install it first with
 `pip install -e ../CS_423_Project_Gursel` and then install this package with
-`pip install -e ".[dev,aug]" --no-deps` so the local copy is used.
+`pip install -e ".[dev]" --no-deps` so the local copy is used.
 
 The encoder is `tu-mobilenetv3_large_100` in segmentation-models-pytorch
 (timm's `mobilenetv3_large_100` ImageNet weights, downloaded on first use).
@@ -44,7 +44,36 @@ Datasets are not stored in the repository. Set `DOCLOC_DATA` to the data folder
 (default `~/CS423/data`); see the docloc-core README for download and preparation.
 Trained weights are kept outside the repository as well.
 
+## Training
+
+Build the 384 px caches of the SmartDoc train and validation splits once, then
+train each model and seed:
+
+```bash
+python -m docloc_learned.dataset --splits train val
+python -m docloc_learned.train --model m3 --seed 0 --epochs 6 --device mps --out ~/CS423/weights/m3_s0
+python -m docloc_learned.train --model m4 --seed 0 --epochs 12 --device mps --out ~/CS423/weights/m4_s0
+```
+
+We trained M3 for 6 epochs and M4 for 12 epochs (seeds 0, 1, 2; batch size 16,
+AdamW, learning rate 5e-4 with cosine decay) on an Apple M2 laptop, which takes
+about 25 minutes per run. The epoch with the best validation JI is kept. Each
+run writes `best.pt`, `metrics.json` and a per-epoch `log.csv`.
+
+`python scripts/training_log.py --device-label "Apple M2 MPS"` collects the
+runs into `results/training_log.csv`; the per-epoch logs are copied to
+`results/train_logs/`. `notebooks/train_colab.ipynb` runs the same training on
+Colab.
+
+## Evaluation
+
+```bash
+python scripts/full_eval.py --skip-existing   # all methods on all test sets
+python scripts/cpu_timing.py                  # CPU latency, model size
+python scripts/demo.py photo.jpg --method m3 --out scan.png
+```
+
 ## Status
 
-Work in progress. Training, evaluation commands and results will be added as
-the models are finished.
+Both learned models are trained. The full test evaluation and the CPU timing
+have not been run yet.

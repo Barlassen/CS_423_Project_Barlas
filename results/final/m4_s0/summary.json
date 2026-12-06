@@ -11,7 +11,7 @@
   },
   "method_spec": "docloc_learned.m4:HeatmapM4",
   "kwargs": {
-    "weights": "/Users/mericsen/CS423/weights/m4_s0/best.pt",
+    "weights": "weights/m4_s0/best.pt",
     "device": "cpu"
   },
   "run": "m4_s0",

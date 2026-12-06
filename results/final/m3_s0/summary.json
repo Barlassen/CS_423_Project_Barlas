@@ -11,7 +11,7 @@
   },
   "method_spec": "docloc_learned.m3:SegM3",
   "kwargs": {
-    "weights": "/Users/mericsen/CS423/weights/m3_s0/best.pt",
+    "weights": "weights/m3_s0/best.pt",
     "device": "cpu"
   },
   "run": "m3_s0",

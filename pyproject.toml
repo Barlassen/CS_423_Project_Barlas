@@ -21,7 +21,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-aug = ["albumentations"]
 dev = ["pytest"]
 
 [tool.setuptools.packages.find]

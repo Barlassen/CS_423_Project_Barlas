@@ -5,7 +5,6 @@ torch>=2.2
 torchvision
 segmentation-models-pytorch>=0.3.4
 timm>=0.9
-albumentations
 pandas
 matplotlib
 tqdm

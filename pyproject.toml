@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docloc-learned"
+version = "0.1.0"
+description = "Learned document localization: U-Net segmentation (M3) and corner heatmaps (M4)"
+requires-python = ">=3.10"
+dependencies = [
+    "docloc-core @ git+https://github.com/Barlassen/CS_423_Project_Gursel.git",
+    "numpy",
+    "opencv-python-headless",
+    "torch>=2.2",
+    "torchvision",
+    "segmentation-models-pytorch>=0.3.4",
+    "timm>=0.9",
+    "pandas",
+    "matplotlib",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+aug = ["albumentations"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["docloc_learned*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

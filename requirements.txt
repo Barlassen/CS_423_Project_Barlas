@@ -1,0 +1,12 @@
+docloc-core @ git+https://github.com/Barlassen/CS_423_Project_Gursel.git
+numpy
+opencv-python-headless
+torch>=2.2
+torchvision
+segmentation-models-pytorch>=0.3.4
+timm>=0.9
+albumentations
+pandas
+matplotlib
+tqdm
+pytest

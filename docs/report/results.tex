@@ -26,7 +26,7 @@ frames. \Mone has the higher mean $\JI$ of the two but a much larger corner
 error (25.0\% against 10.5\%): when \Mone fails, its corners tend to be far
 from the page, while \Mtwo more often returns nothing.
 
-The gap is largest on background 05, the cluttered desk, where \Mone and
+The gap is largest on background 05, where the page is occluded and lies on a stack of papers and \Mone and
 \Mtwo drop to 0.197 and 0.120 while \Mthree and \Mfour keep 0.939 and 0.949.
 \Mfour is the weaker learned model on every other background and is
 noticeably worse on background 04 (0.817 against 0.988 for \Mthree), with
@@ -34,15 +34,16 @@ the largest spread over seeds of any SmartDoc background ($\pm0.034$). On
 backgrounds 01 to 04 \Mthree scores between 0.986 and 0.993.
 
 \paragraph{Comparison with published results}
-The SmartDoc 2015 entries LRDE and SmartEngines reached at least 0.97 on
-backgrounds 01 to 04 and 0.86 and 0.69 on background 05
-\cite{burie2015smartdoc,wu2022ldrnet}. LDRNet reports 0.985 overall and
-0.986 on background 05 \cite{wu2022ldrnet}, and HU-PageScan 0.992
+The SmartDoc 2015 entries LRDE (first) and SmartEngines (third) reached at
+least 0.97 on backgrounds 01 to 04 and 0.86 and 0.69 on background 05
+\cite{burie2015smartdoc}. LDRNet reports 0.985 overall and
+0.986 on background 05 \cite{wu2022ldrnet}, and HU-PageScan 0.992 overall
 \cite{dasneves2020hupagescan}. Our \Mthree is in the same range overall
 (0.984) and above both 2015 entries on background 05 (0.939), but below
 LDRNet on background 05. These numbers are only indicative. Our test split
 is a single held-out document (30 of the 150 videos), the published methods
-used other training data, and our models were trained for only 6 and 12
+were evaluated on all 150 videos with training data and splits that are not
+fully reported, and our models were trained for only 6 and 12
 epochs.
 
 \subsection{Transfer to MIDV-500}

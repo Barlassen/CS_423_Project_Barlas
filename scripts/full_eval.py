@@ -284,14 +284,15 @@ def latex_table(overall: pd.DataFrame) -> str:
         r"\setlength{\tabcolsep}{4pt}",
         r"\begin{tabular}{@{}lcccc@{}}",
         r"\toprule",
-        r"Method & $\JI$ & $\JI \geq 0.9$ (\%) & $\CE$ (\%) & No det. \\",
+        r"Method & $\JI$ & $\JI{\geq}0.9$ (\%) & $\CE$ (\%) & No det. \\",
     ]
     for set_name, part in overall.groupby("set", sort=False):
         label = SET_LABELS.get(set_name, set_name)
         lines.append(r"\midrule")
         lines.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\textit{{{label}}} ({int(part['n_frames'].max())} frames)}} \\")
         for _, row in part.iterrows():
-            lines.append(" & ".join([row["method_label"]] + _cells(row, tex=True)) + r" \\")
+            # Short method names (M1 to M4) so that the table fits in one IEEE column.
+            lines.append(" & ".join([row["method"].upper()] + _cells(row, tex=True)) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
     return "\n".join(lines)
 

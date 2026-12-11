@@ -172,7 +172,30 @@ Ortak dosyalara (pyproject, requirements, README) ekleme yapan commit'ler sıray
 
 ---
 
-## 5. Aşama 4 — Sunum (10-15 dk, 10-15 slayt, herkes konuşur)
+## 5. AI beyanı planı
+
+Yaklaşım: bir öğrencinin bu projede takılıp AI'a soracağı yerler. Kavram açıklama, kütüphane
+kullanımı, hata ayıklama, LaTeX ve dil düzeltme syllabus'ta serbest kategoride. **Herkes kendi
+maddelerini anlama oturumunda tek tek görür ve sunumda sorulursa anlatabilir.**
+
+| Kim | AI'a danışılan yerler |
+|---|---|
+| **Gürsel** | SmartDoc ground-truth dosya formatını okuma ve videodan kare çıkarma · JI'nın belge düzleminde hesaplanması (homografi + `shapely` poligon kesişimi) için yöntem açıklaması · IEEE LaTeX şablonu ve BibTeX girdileri · Introduction/Related Work dil düzeltmesi |
+| **Cihangir** | `HoughLinesP` çıktısını yatay/dikey gruplara ayırma ve homojen koordinatla çizgi kesişimi · kadraj dışı köşede hata ayıklama · matplotlib ile galeri ızgarası düzeni · hata analizi bölümünün dil düzeltmesi |
+| **Barlas** | `segmentation_models_pytorch` + MobileNetV3 encoder'ın Colab'da kurulumu · soft-argmax'ın türevlenebilir uygulaması · maskeden dörtgen çıkarma (`approxPolyDP` / `minAreaRect`) seçenekleri · CPU süre ölçümünde thread ayarı · sonuç tablolarının LaTeX biçimi |
+| **Hepimiz** | Rapor genelinde İngilizce dil ve üslup düzeltmesi |
+
+Beyan iskeleti (`acknowledgement.tex`, İngilizce):
+
+> *Contributions.* Gürsel: …; Cihangir: …; Barlas: … (görev tablosundan, kişi başı bir satır).
+> *Use of AI tools.* We used <araç> as allowed by the course guideline for concept explanations,
+> library usage, debugging and language editing. Specifically: <kişi başı maddeler>. The method
+> design, experiments, analysis and conclusions are the team's own; we checked every suggestion
+> before using it.
+
+---
+
+## 6. Aşama 4 — Sunum (10-15 dk, 10-15 slayt, herkes konuşur)
 
 | Sıra | Konuşan | Slaytlar | Süre |
 |---|---|---|---|
@@ -189,7 +212,7 @@ Ortak dosyalara (pyproject, requirements, README) ekleme yapan commit'ler sıray
 
 ---
 
-## 6. Aşama 5 — Son birleştirme ve teslim kontrol listesi
+## 7. Aşama 5 — Son birleştirme ve teslim kontrol listesi
 
 - [ ] Temiz klonda `pip install -e .[dev]` ve `pytest` geçiyor
 - [ ] README: kurulum, veri indirme, değerlendirme, eğitim, demo komutları; ekip ve kim ne yaptı
